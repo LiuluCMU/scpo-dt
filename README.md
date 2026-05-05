@@ -371,37 +371,14 @@ In keeping with the manuscript's discussion (§3.5):
 
 ---
 
-## 11 · Citation
-
-If this implementation contributes to your research, please cite the
-manuscript:
-
-```bibtex
-@article{scpodt2026,
-  title   = {Physics-informed digital twins of alveolar bone remodeling
-             predict personalized periodontal disease trajectories and enable
-             simulation-guided intervention planning},
-  author  = {Chen, Peng and Shi, Chuyan and Wei, Bo and Lijuan, Ling
-             and Yu, Shujuan and Liu, Huawei and Liu, Bing},
-  journal = {npj Digital Medicine},
-  year    = {2026},
-  note    = {Submitted}
-}
-```
-
-and acknowledge the upstream resources that make computational reproducibility
-possible (NHANES, ToothFairy2 grand-challenge, BioModels Repository, ISB).
-
----
-
-## 12 · License
+## 11 · License
 
 MIT License. See `LICENSE` for full text. The author asserts no claim over the
 upstream public datasets, which remain governed by their original terms of use.
 
 ---
 
-## 13 · Ethics and compliance
+## 12 · Ethics and compliance
 
 This codebase performs a **computational retrospective analysis on publicly
 available, de-identified datasets**. It does **not**:
