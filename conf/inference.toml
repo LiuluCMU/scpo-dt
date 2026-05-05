@@ -1,0 +1,30 @@
+[calibration]
+optimizer = "lbfgs"
+max_iter = 500
+tolerance = 1.0e-7
+lambda_data = 1.0
+lambda_ode = 10.0
+lambda_coupling = 1.0
+parameter_lower = [10.0, 1.0, 0.0005, 0.05]
+parameter_upper = [400.0, 1000.0, 0.005, 0.5]
+parameter_initial = [50.0, 100.0, 0.0017, 0.20]
+
+[conformal]
+nominal_coverage = 0.90
+alpha = 0.10
+calibration_fraction = 0.30
+weight_data = 1.0
+weight_physics = 0.0
+gamma_physics_gain = 4.0
+
+[bifurcation]
+gating_threshold = 0.5
+formation_label = 0
+homeostasis_label = 1
+resorption_label = 2
+
+[stats]
+holm_alpha = 0.05
+bh_q = 0.05
+bootstrap_samples = 10000
+bootstrap_method = "bca"

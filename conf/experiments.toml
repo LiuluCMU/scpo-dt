@@ -1,0 +1,58 @@
+[main_table]
+seeds = [0, 1, 2, 3, 4]
+methods = [
+    "random_forest", "xgboost", "svm_rbf",
+    "mlp_4l", "lstm", "transformer", "tcn",
+    "fem_full", "lemaire_ode_ref", "lemaire_ode_fitted", "multiscale_fem",
+    "vanilla_pinn", "pinn_residual", "physics_mlp", "deeponet_no_ode",
+    "vanilla_node", "latent_node", "augmented_node", "csode_adapt",
+    "data_driven_dt", "piml_dt_prostate", "ensemble_dt",
+    "pinn_data", "node_physics_loss", "deeponet_lemaire_uncoupled", "pinn_node_monolithic",
+    "scpo_dt",
+]
+
+[ablations]
+seeds = [0, 1, 2, 3, 4]
+variants = [
+    "full_scpo_dt",
+    "wo_deeponet_mlp_surrogate",
+    "wo_rankl_opg_node_blackbox",
+    "wo_cross_physics_coupling",
+    "wo_bifurcation_detector",
+    "wo_physics_regime_cp",
+    "wo_coupling_and_deeponet",
+    "wo_coupling_and_node",
+]
+
+[personalization]
+seeds = [0, 1, 2, 3, 4]
+calibration_modes = ["population_no_calib", "two_timepoint", "four_timepoint"]
+stages = ["I", "II", "III", "IV"]
+
+[cross_regime]
+seeds = [0, 1, 2, 3, 4]
+splits = [
+    {train = ["I", "II"], test = ["III", "IV"]},
+    {train = ["III", "IV"], test = ["I", "II"]},
+]
+
+[noise_robustness]
+seeds = [0, 1, 2, 3, 4]
+levels = [0.0, 0.05, 0.10, 0.20, 0.30]
+
+[failure_modes]
+seeds = [0, 1, 2, 3, 4]
+percentiles = [50, 75, 90, 95, 99]
+worst_case_thresholds = {beta_high = 0.8, k_pdl_low = 0.08, k_pdl_high = 0.32}
+
+[intervention]
+seeds = [0, 1, 2, 3, 4]
+treatments = ["no_treatment", "srp_at_6", "srp_at_12", "srp_6_with_antibiotic"]
+srp_rankl_decrease_factor = 0.50
+srp_decrease_duration_months = 4
+antibiotic_extra_decrease_months = 4
+
+[efficiency]
+seeds = [0]
+mesh_resolutions = [4096, 16384, 65536]
+cohort_sizes = [1, 8, 31, 128, 1024]

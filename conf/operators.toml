@@ -1,0 +1,46 @@
+[deeponet]
+branch_in_dim = 3
+branch_hidden = 225
+branch_layers = 5
+branch_out = 256
+trunk_in_dim = 3
+trunk_hidden = 225
+trunk_layers = 5
+trunk_out = 256
+output_dim = 1
+activation = "tanh"
+
+[node]
+state_dim = 4
+correction_hidden = 64
+correction_layers = 3
+correction_out_clip = 0.05
+parameter_dim = 4
+phi_dim = 8
+
+[deeponet_train]
+pretrain_lr = 1.0e-3
+pretrain_epochs = 500
+finetune_lr = 1.0e-4
+finetune_epochs = 200
+batch_size = 32
+weight_decay = 1.0e-6
+scheduler = "cosine"
+
+[node_train]
+lr = 5.0e-4
+epochs = 300
+batch_size = 16
+patience = 50
+weight_decay = 1.0e-5
+
+[bifurcation_mlp]
+input_dim = 4
+hidden = 64
+layers = 3
+output_dim = 4
+parameter_count_target = 10000
+
+[lyapunov]
+horizon_months = 24
+gram_schmidt_interval_steps = 32

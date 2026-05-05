@@ -1,0 +1,38 @@
+[lemaire]
+D_R = 7.0e-4
+D_B = 7.0e-3
+D_C = 2.1e-3
+k_B = 0.189
+k_L = 10.0
+d_OC = 2.1
+k_form = 0.1
+k_res = 0.1
+S_TGF = 1.0e-3
+
+[hill]
+K_OPG = 1.0e2
+K_RANKL = 1.0e1
+
+[mechanostat]
+epsilon_MES = 0.0017
+upregulation_gain = 4.0
+saturation_strain = 0.01
+
+[scale_separation]
+T_fast_hours = 24.0
+T_slow_months = 20.0
+epsilon_ratio = 0.001388
+
+[deeponet_pretrain]
+n_fem_solutions = 1000
+density_range = [0.1, 1.8]
+pdl_stiffness_range = [0.07, 0.35]
+load_magnitude_range = [20.0, 200.0]
+elastic_E_modulus = 13700.0
+elastic_nu = 0.30
+
+[ode_solver]
+method = "dopri5"
+rtol = 1.0e-6
+atol = 1.0e-8
+max_step = 0.5

@@ -1,0 +1,40 @@
+total_size = 1024
+tiny_size = 32
+horizon_months = 24
+sample_step_months = 1
+random_seed = 20260505
+
+[stratification]
+stage_I = 312
+stage_II = 298
+stage_III = 218
+stage_IV = 196
+
+[nhanes_marginals]
+mean_probing_depth_mm = [2.5, 3.6, 4.9, 6.4]
+sd_probing_depth_mm   = [0.6, 0.9, 1.1, 1.3]
+mean_attachment_loss_mm = [1.4, 2.7, 4.6, 6.7]
+sd_attachment_loss_mm   = [0.5, 0.7, 0.9, 1.2]
+mean_age_years = [42.0, 51.0, 58.0, 64.0]
+sd_age_years   = [13.0, 12.0, 12.0, 11.0]
+prob_male  = [0.51, 0.52, 0.53, 0.55]
+prob_smoker = [0.18, 0.27, 0.36, 0.41]
+
+[nhanes_mapping]
+rankl_baseline_pmol_per_pmol_per_day = 50.0
+kappa_pd_per_mm = 0.35
+pd_threshold_mm = 3.0
+smoking_inflammation_multiplier = 1.45
+attachment_to_bvf_intercept = 92.0
+attachment_to_bvf_slope = -4.5
+
+[transition_targets]
+month_06 = [296, 296, 220, 212]
+month_12 = [282, 290, 234, 218]
+month_18 = [264, 286, 248, 226]
+month_24 = [248, 280, 260, 236]
+
+[copula]
+correlation_pd_age = 0.36
+correlation_pd_smoke = 0.28
+correlation_age_smoke = 0.12
